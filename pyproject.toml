@@ -19,4 +19,5 @@ dev = [
     "ipykernel>=7.4.0",
     "nest-asyncio>=1.6.0",
     "pydantic-evals>=2.77.0",
+    "watchfiles>=1.3.0",
 ]
