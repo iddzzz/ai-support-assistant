@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 def poll_once() -> int:
     gmail = Gmail()
-    message_ids = gmail.list_new_message_ids()
+    message_ids = gmail.list_new_message_ids(max_results=settings.poll_max_results)
     for message_id in message_ids:
         try:
             handle_message(gmail, message_id)
@@ -22,7 +22,7 @@ def poll_once() -> int:
 
 
 def main() -> None:
-    logger.info("Polling every %s seconds", settings.poll_interval_seconds)
+    logger.info("Polling every %s seconds", settings.poll_interval_second)
     while True:
         try:
             count = poll_once()
@@ -30,7 +30,7 @@ def main() -> None:
                 logger.info("Handled %s new messages", count)
         except Exception:
             logger.exception("Poll failed")
-        time.sleep(settings.poll_interval_seconds)
+        time.sleep(settings.poll_interval_second)
 
 
 if __name__ == "__main__":

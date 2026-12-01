@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     assistant_model: str
 
     poll_interval_second: int
+    poll_max_results: int
 
 
 @lru_cache
