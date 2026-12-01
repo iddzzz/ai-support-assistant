@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     poll_interval_second: int
     poll_max_results: int
 
+    message_handling_max_attempts: int
+
 
 @lru_cache
 def get_settings() -> Settings:
