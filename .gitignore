@@ -13,3 +13,4 @@ credentials.json
 node_modules/
 dashboard/dist/
 .vscode
+*.code-workspace
