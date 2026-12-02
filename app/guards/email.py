@@ -1,4 +1,19 @@
 from email.utils import parseaddr
+import logging
+
+from app.config import settings
+
+
+logger = logging.getLogger(__name__)
+
+
+def skip_on_dev(headers) -> bool:
+    """On development mode, check if sender in the allowed list"""
+    sender = parseaddr(headers.get("from", ""))[1]
+    if (settings.mode == "dev" and settings.dev_email_listened_to != sender):
+        logger.debug("Skip email from %s on dev", sender)
+        return True
+    return False
 
 
 def email_skip_reason(message: dict, headers: dict[str, str], own_address: str) -> str | None:
