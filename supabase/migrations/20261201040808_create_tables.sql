@@ -38,10 +38,12 @@ create index messages_ticket_id_idx on messages (ticket_id);
 create table knowledge_base (
   id bigint generated always as identity primary key,
   section text not null,
+  subsection text not null,
   title text not null,
   content text not null,
+  link text,
   updated_at timestamptz not null default now(),
-  unique (section, title)
+  unique (section, subsection, title)
 );
 
 alter table events enable row level security;
