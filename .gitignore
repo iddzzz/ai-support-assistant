@@ -16,5 +16,5 @@ dashboard/dist/
 *.code-workspace
 
 # Other
-knowledge_base/*.md
+knowledge_base/*
 scripts/scrape.py
