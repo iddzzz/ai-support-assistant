@@ -14,3 +14,7 @@ node_modules/
 dashboard/dist/
 .vscode
 *.code-workspace
+
+# Other
+knowledge_base/*.md
+scripts/scrape.py
