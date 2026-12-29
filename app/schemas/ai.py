@@ -13,8 +13,6 @@ class Classification(BaseModel):
     escalate_to_human: bool = Field(description="True when an always-escalate rule applies")
     reason: str = Field(description="One sentence explaining the classification")
     acknowledgement: str = Field(description="Short note to the customer, in their language, that a colleague replies")
-    
-
 
 
 class Issue(BaseModel):
